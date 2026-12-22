@@ -2175,6 +2175,78 @@ body.modal-open { overflow: hidden; }
   color: #B45309;
 }
 
+
+/* HERRAMIENTAS FÍSICAS Y DIGITALES POR MÓDULO */
+.tools-box {
+  margin-top: 12px;
+  background: var(--card-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.tools-box-head {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tools-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tools-cols.single {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 720px) {
+  .tools-cols { grid-template-columns: 1fr; }
+}
+.tools-col-title {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tools-col-phys .tools-col-title { color: #F59E0B; }
+:root[data-theme="light"] .tools-col-phys .tools-col-title { color: #B45309; }
+.tools-col-dig .tools-col-title { color: var(--a); }
+.tools-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tool-chip {
+  font-size: .77rem;
+  line-height: 1.3;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.tools-col-phys .tool-chip {
+  border-color: rgba(245, 158, 11, .35);
+  background: rgba(245, 158, 11, .08);
+}
+:root[data-theme="light"] .tools-col-phys .tool-chip {
+  border-color: #FCD34D;
+  background: #FFFBEB;
+}
+.tools-col-dig .tool-chip {
+  border-color: color-mix(in srgb, var(--a) 32%, var(--line));
+  background: color-mix(in srgb, var(--a) 7%, var(--card));
+}
+
 </style>
 </head>
 <body>
@@ -3312,6 +3384,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://www.professormesser.com/free-a-plus-training/220-1101/220-1101-video/220-1101-training-course/" target="_blank" rel="noopener">🔗 Professor Messer CompTIA A+ Core 1 ↗</a><a class="res-pill" href="https://www.ifixit.com/Guide" target="_blank" rel="noopener">🔗 iFixit Repair Guides ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Kit destornilladores precisión (iFixit / Phillips #0, #1, Torx)</span><span class="tool-chip">Pulsera y tapete antiestático (ESD)</span><span class="tool-chip">Palancas plásticas (spudgers) y pinzas</span><span class="tool-chip">Pasta térmica + alcohol isopropílico 99%</span><span class="tool-chip">Aire comprimido / soplador eléctrico</span><span class="tool-chip">Multímetro digital básico (voltajes PSU/batería)</span><span class="tool-chip">Adaptador USB a SATA/NVMe para rescate de discos</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">HWiNFO / CPU-Z (inventario y sensores)</span><span class="tool-chip">CrystalDiskInfo / smartmontools (salud SMART)</span><span class="tool-chip">MemTest86+ (pruebas de RAM)</span><span class="tool-chip">lm-sensors / dmidecode (diagnóstico Linux)</span><span class="tool-chip">Stress-ng / OCCT (pruebas térmicas y carga)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Genera un reporte técnico completo de salud física de tu ThinkPad T14 (CPU, modelo exacto de RAM y slots ocupados, desgaste de batería, salud SMART del SSD y temperaturas bajo carga) y documéntalo como si fuera un diagnóstico de ingreso a taller.</div>
@@ -3340,6 +3425,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Revisa el funcionamiento de impresoras láser, inyección y térmicas en <a href="https://www.professormesser.com/free-a-plus-training/220-1101/220-1101-video/220-1101-training-course/" target="_blank" rel="noopener">CompTIA A+ Printers &amp; Multifunction</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Explora la interfaz web local de CUPS en Fedora (<code>http://localhost:631</code>) y aprende a diagnosticar atascos de cola y drivers corruptos sin reiniciar el equipo entero.</span></li><li><span class="step-num">Paso 3</span> <span>Crea un checklist rápido de 5 puntos para salvar una sala de juntas en menos de 2 minutos (entrada de video, audio default, adaptador USB-C, permisos de cámara/micrófono).</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.cups.org/documentation.html" target="_blank" rel="noopener">🔗 CUPS Official Documentation ↗</a><a class="res-pill" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/printing/windows-printing-overview" target="_blank" rel="noopener">🔗 Microsoft Print Spooler Troubleshooting ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Cables HDMI, DisplayPort y adaptadores USB-C / VGA</span><span class="tool-chip">Docking station USB-C de prueba</span><span class="tool-chip">Cable USB-B (impresoras) y cable Ethernet de parcheo</span><span class="tool-chip">Paños de microfibra y alcohol isopropílico</span><span class="tool-chip">Etiquetadora (para marcar IPs en impresoras)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">CUPS Web UI (localhost:631)</span><span class="tool-chip">Windows Print Management (printmanagement.msc)</span><span class="tool-chip">Advanced IP Scanner / nmap (descubrir IPs de impresoras)</span><span class="tool-chip">Drivers universales HP/Brother/Epson (PCL6 / PostScript)</span><span class="tool-chip">xrandr / Configuración de pantallas y audio</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3372,6 +3470,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener">🔗 Cisco NetAcad: Networking Basics ↗</a><a class="res-pill" href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/" target="_blank" rel="noopener">🔗 Professor Messer Network+ Physical Layer ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Ponchadora / crimpadora RJ45 (Cat5e/Cat6)</span><span class="tool-chip">Tester de continuidad de cables RJ45</span><span class="tool-chip">Generador de tonos y sonda (rastreador / 'pollo')</span><span class="tool-chip">Herramienta de impacto 110 (punch-down para patch panel/keystone)</span><span class="tool-chip">Pelacables UTP y conectores RJ45 pass-through</span><span class="tool-chip">Patch cords Cat6 certificados y adaptador USB-C a Ethernet</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">WiFi Analyzer (móvil) / nmcli & iw (canales y dBm)</span><span class="tool-chip">ethtool (velocidad de enlace y dúplex)</span><span class="tool-chip">Angry IP Scanner / Fing (escaneo de red local)</span><span class="tool-chip">iperf3 (velocidad real cable/Wi-Fi)</span><span class="tool-chip">mtr / PingPlotter (pérdida de paquetes y latencia)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Haz un mapa de tu red doméstica/laboratorio (router, cables, canales Wi-Fi, intensidad dBm en 3 habitaciones distintas) y propón el cambio de canal óptimo basado en datos medidos con <code>nmcli</code>.</div>
@@ -3400,6 +3511,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Memoriza y practica la metodología oficial en <a href="https://www.comptia.org/blog/troubleshooting-methodology" target="_blank" rel="noopener">CompTIA Troubleshooting Methodology</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Crea una plantilla personal de diagnóstico rápido (Síntoma → ¿Afecta a 1 usuario o a todos? → ¿Qué cambió hoy? → Pruebas en orden → Causa raíz → Solución).</span></li><li><span class="step-num">Paso 3</span> <span>Aplica el método a 3 problemas reales (tuyos o de familiares) registrando el tiempo hasta encontrar la causa raíz.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.comptia.org/blog/troubleshooting-methodology" target="_blank" rel="noopener">🔗 CompTIA Troubleshooting Guide ↗</a><a class="res-pill" href="https://www.coursera.org/professional-certificates/google-it-support" target="_blank" rel="noopener">🔗 Google IT Support Troubleshooting Notes ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Libreta de campo o tablet + linterna LED pequeña</span><span class="tool-chip">Pendrive USB con herramientas portables</span><span class="tool-chip">Cable Ethernet corto (patch cord de prueba)</span><span class="tool-chip">Cargador USB-C multi-wattaje de respaldo</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Event Viewer / Reliability Monitor (Windows)</span><span class="tool-chip">journalctl / dmesg (Linux)</span><span class="tool-chip">Obsidian / Notion / Markdown (bitácora de diagnósticos)</span><span class="tool-chip">Greenshot / Flameshot (capturas anotadas para tickets)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3432,6 +3556,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/en-us/training/windows/" target="_blank" rel="noopener">🔗 Microsoft Learn: Windows Admin ↗</a><a class="res-pill" href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise" target="_blank" rel="noopener">🔗 Windows 11 Enterprise Evaluation ISO ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">USB de instalación / recuperación Windows 11 (WinRE)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">PowerShell / Windows Terminal</span><span class="tool-chip">Sysinternals Suite (Process Explorer, Autoruns, ProcMon)</span><span class="tool-chip">Event Viewer, Services & Device Manager</span><span class="tool-chip">winget / Chocolatey (gestión de paquetes)</span><span class="tool-chip">BlueScreenView / WinDbg (análisis BSOD)</span><span class="tool-chip">DISM & SFC (reparación del sistema)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">En una VM de Windows 11, provoca un servicio caído o archivo corrupto, diagnostícalo leyendo el Event Viewer, ejecuta <code>DISM</code> + <code>sfc /scannow</code> y escribe un mini-script PowerShell de diagnóstico de 10 líneas.</div>
@@ -3460,6 +3597,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Crea tu propio pendrive técnico de rescate con <a href="https://www.ventoy.net/" target="_blank" rel="noopener">Ventoy</a> incluyendo al menos una ISO de Linux Live y Clonezilla.</span></li><li><span class="step-num">Paso 2</span> <span>Revisa la guía oficial gratuita de <a href="https://support.apple.com/guide/mac-help/welcome/mac" target="_blank" rel="noopener">Apple macOS User &amp; Support Essentials</a> para dominar los equivalentes de soporte en Mac.</span></li><li><span class="step-num">Paso 3</span> <span>Aprende a rescatar archivos de un disco cuyo Windows no arranca booteando desde un Linux Live USB.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.ventoy.net/" target="_blank" rel="noopener">🔗 Ventoy Multiboot USB ↗</a><a class="res-pill" href="https://clonezilla.org/" target="_blank" rel="noopener">🔗 Clonezilla Disk Imaging ↗</a><a class="res-pill" href="https://training.apple.com/it" target="_blank" rel="noopener">🔗 Apple Support Training ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Pendrive USB 3.2 (64–128 GB) con Ventoy multiboot</span><span class="tool-chip">Disco externo SSD USB-C para imágenes y respaldos</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Ventoy (USB multiboot con múltiples ISOs)</span><span class="tool-chip">Clonezilla / Rescuezilla (clonación e imágenes)</span><span class="tool-chip">VirtualBox / KVM virt-manager (laboratorio multi-OS)</span><span class="tool-chip">Rufus / BalenaEtcher / Fedora Media Writer</span><span class="tool-chip">Homebrew (macOS) & DNF/APT (Linux)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3492,6 +3642,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-troubleshooting" target="_blank" rel="noopener">🔗 Microsoft Learn: Network Troubleshooting ↗</a><a class="res-pill" href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener">🔗 Cloudflare Learning: What is DNS? ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Adaptador USB-C a RJ45 (para probar cable directo)</span><span class="tool-chip">Patch cord Ethernet conocido bueno (known-good)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">ipconfig / ip / nmcli</span><span class="tool-chip">ping, tracert/mtr, nslookup/dig</span><span class="tool-chip">PowerShell Test-NetConnection / netcat (nc)</span><span class="tool-chip">Wireshark (captura rápida de fallos DHCP/DNS)</span><span class="tool-chip">Cliente VPN (WireGuard / OpenVPN / GlobalProtect)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Rompe intencionalmente el DNS de una VM (apuntándolo a una IP inexistente), verifica que <code>ping 1.1.1.1</code> funciona pero navegar falla, diagnostícalo con <code>nslookup</code>/<code>dig</code> y restáuralo documentando la evidencia.</div>
@@ -3520,6 +3683,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Estudia las mejores prácticas de seguridad de puestos en <a href="https://www.professormesser.com/free-a-plus-training/220-1102/220-1102-video/220-1102-training-course/" target="_blank" rel="noopener">Professor Messer CompTIA A+ Core 2 (Security)</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Inspecciona el cifrado LUKS en tu Fedora (o BitLocker en tu VM Windows con <code>manage-bde -status</code>) y prueba un análisis de cabeceras de correo con <a href="https://mxtoolbox.com/EmailHeaders.aspx" target="_blank" rel="noopener">MXToolbox Email Header Analyzer</a>.</span></li><li><span class="step-num">Paso 3</span> <span>Aprende la regla de menor privilegio en soporte: los usuarios diarios NO deben trabajar como Administradores locales.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.professormesser.com/free-a-plus-training/220-1102/220-1102-video/220-1102-training-course/" target="_blank" rel="noopener">🔗 Professor Messer A+ Core 2 Security ↗</a><a class="res-pill" href="https://mxtoolbox.com/EmailHeaders.aspx" target="_blank" rel="noopener">🔗 MXToolbox Header Analyzer ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Llave de seguridad física FIDO2 (YubiKey / Titan Key)</span><span class="tool-chip">Disco externo cifrado para respaldos de emergencia</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Microsoft Defender / ClamAV / Malwarebytes</span><span class="tool-chip">BitLocker (Windows) / LUKS (Linux) / FileVault (macOS)</span><span class="tool-chip">Bitwarden / KeePassXC (gestor de contraseñas)</span><span class="tool-chip">VirusTotal & MXToolbox (análisis de archivos y phishing)</span><span class="tool-chip">Microsoft Authenticator / Aegis (MFA TOTP)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3552,6 +3728,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/en-us/training/modules/introduction-to-ad-ds/" target="_blank" rel="noopener">🔗 Microsoft Learn: Active Directory DS ↗</a><a class="res-pill" href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022" target="_blank" rel="noopener">🔗 Windows Server Evaluation ISO ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">RSAT (Active Directory Users & Computers — dsa.msc)</span><span class="tool-chip">Group Policy Management Console (gpmc.msc)</span><span class="tool-chip">PowerShell ActiveDirectory Module</span><span class="tool-chip">AD Explorer (Sysinternals)</span><span class="tool-chip">Windows Server Evaluation VM (KVM / VirtualBox)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Diseña un checklist profesional de Onboarding y Offboarding de empleados (10 pasos cada uno) y escribe el flujo de verificación cuando un usuario reporta que su cuenta se bloquea cada 15 minutos.</div>
@@ -3580,6 +3765,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Completa la ruta gratuita oficial <a href="https://learn.microsoft.com/en-us/training/paths/m365-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">Microsoft Learn: Microsoft 365 Fundamentals (MS-900)</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Explora la guía de <a href="https://learn.microsoft.com/en-us/entra/fundamentals/whatis" target="_blank" rel="noopener">Microsoft Entra ID Fundamentals</a> y aprende a leer los <b>Sign-in Logs</b> para diagnosticar bloqueos de acceso.</span></li><li><span class="step-num">Paso 3</span> <span>Inspecciona con <code>dig</code> los registros MX, SPF y DMARC de un dominio real para entender cómo funciona el correo empresarial.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/en-us/training/certifications/microsoft-365-fundamentals/" target="_blank" rel="noopener">🔗 Microsoft Learn: M365 Fundamentals ↗</a><a class="res-pill" href="https://support.google.com/a/" target="_blank" rel="noopener">🔗 Google Workspace Admin Help ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Teléfono o llave FIDO2 para pruebas de MFA / Passkeys</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Microsoft 365 Admin Center & Entra Admin Center</span><span class="tool-chip">Exchange Online Admin & Message Trace</span><span class="tool-chip">Google Workspace Admin Console</span><span class="tool-chip">Microsoft Graph PowerShell (Connect-MgGraph)</span><span class="tool-chip">MXToolbox / dig (validación MX, SPF, DKIM, DMARC)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3612,6 +3810,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/en-us/training/certifications/modern-desktop/" target="_blank" rel="noopener">🔗 Microsoft Learn: Intune (MD-102) ↗</a><a class="res-pill" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">🔗 Windows Autopilot Overview ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Laptop o VM de prueba para enrollamiento Autopilot</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Microsoft Intune Admin Center</span><span class="tool-chip">Windows Autopilot & Company Portal</span><span class="tool-chip">Microsoft Win32 Content Prep Tool (.intunewin)</span><span class="tool-chip">winget / msiexec (instalación silenciosa)</span><span class="tool-chip">dsregcmd & MDM Diagnostics Tool</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Campo / Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Crea un script de aprovisionamiento post-instalación con <code>winget</code> (o <code>dnf</code> en Fedora) que instale automáticamente 6 herramientas corporativas estándar en modo silencioso y valide su instalación.</div>
@@ -3640,6 +3851,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Crea una cuenta gratuita en <a href="https://www.atlassian.com/software/jira/service-management" target="_blank" rel="noopener">Jira Service Management (Free Tier)</a> o explora <a href="https://glpi-project.org/" target="_blank" rel="noopener">GLPI (Open Source ITSM)</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Estudia el glosario esencial de <a href="https://www.atlassian.com/itsm/itil" target="_blank" rel="noopener">Atlassian: ITIL 4 &amp; ITSM Guide</a>.</span></li><li><span class="step-num">Paso 3</span> <span>Aprende a escribir un ticket de escalamiento perfecto: Resumen → Usuario/Equipo → Impacto → Pasos ya probados → Evidencia/Logs → Hipótesis.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.atlassian.com/itsm/itil" target="_blank" rel="noopener">🔗 Atlassian ITIL & ITSM Guide ↗</a><a class="res-pill" href="https://glpi-project.org/" target="_blank" rel="noopener">🔗 GLPI Open Source ITSM ↗</a><a class="res-pill" href="https://rustdesk.com/" target="_blank" rel="noopener">🔗 RustDesk Open Source Remote ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Diadema / micrófono con cancelación de ruido (soporte remoto)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Jira Service Management / ServiceNow / GLPI / Zammad</span><span class="tool-chip">RustDesk / AnyDesk / Quick Assist / RDP (soporte remoto)</span><span class="tool-chip">Confluence / BookStack / Obsidian (Base de Conocimiento KB)</span><span class="tool-chip">Loom / OBS / Flameshot (guías visuales para usuarios)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3672,6 +3896,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://linuxjourney.com/" target="_blank" rel="noopener">🔗 Linux Journey ↗</a><a class="res-pill" href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener">🔗 The Linux Command Line (William Shotts, libro gratuito) ↗</a><a class="res-pill" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">🔗 OverTheWire: Bandit ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">GNU coreutils (find, stat, df, du)</span><span class="tool-chip">ncdu / dust (análisis de espacio)</span><span class="tool-chip">tree / eza</span><span class="tool-chip">man-pages</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Encuentra todos los archivos mayores a 10 MB en <code>/var</code> modificados en los últimos 30 días usando un solo comando <code>find</code>, crea enlaces simbólicos de configuración y completa hasta el nivel 12 de OverTheWire Bandit.</div>
@@ -3700,6 +3933,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.fedoraproject.org/en-US/quick-docs/users-and-groups/" target="_blank" rel="noopener">Fedora Docs: Users and Groups</a> y <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9" target="_blank" rel="noopener">RHEL 9 Configuring Basic System Settings</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.fedoraproject.org/en-US/quick-docs/users-and-groups/" target="_blank" rel="noopener">🔗 Fedora Docs: Users and Groups ↗</a><a class="res-pill" href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9" target="_blank" rel="noopener">🔗 RHEL 9 Configuring Basic System Settings ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">acl (getfacl / setfacl)</span><span class="tool-chip">sudo / visudo</span><span class="tool-chip">e2fsprogs (chattr / lsattr)</span><span class="tool-chip">shadow-utils</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3732,6 +3974,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://regexone.com/" target="_blank" rel="noopener">🔗 RegexOne ↗</a><a class="res-pill" href="https://regex101.com/" target="_blank" rel="noopener">🔗 Regex101 ↗</a><a class="res-pill" href="https://cmdchallenge.com/" target="_blank" rel="noopener">🔗 Command Line Challenge (cmdchallenge.com) ↗</a><a class="res-pill" href="https://jqlang.github.io/jq/tutorial/" target="_blank" rel="noopener">🔗 jq Tutorial ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">ripgrep (rg) / grep</span><span class="tool-chip">sed & gawk</span><span class="tool-chip">jq (JSON) & yq (YAML)</span><span class="tool-chip">regex101.com (pruebas Regex)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Descarga un archivo <code>access.log</code> de Nginx/Apache y extrae con una sola línea de tuberías (<code>awk</code>, <code>sort</code>, <code>uniq</code>, <code>head</code>) las 10 direcciones IP que más errores HTTP <code>5xx</code> o <code>404</code> han generado. Además, filtra un JSON de prueba con <code>jq</code>.</div>
@@ -3760,6 +4011,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Lee el clásico artículo de Brendan Gregg <a href="https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html" target="_blank" rel="noopener">Linux Load Averages: Solving the Mystery</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Practica resolviendo tus primeros 3 servidores rotos en <a href="https://sadservers.com/scenarios" target="_blank" rel="noopener">SadServers (Escenarios "Saint John", "Saskatoon")</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html" target="_blank" rel="noopener">🔗 Linux Load Averages: Solving the Mystery ↗</a><a class="res-pill" href="https://sadservers.com/scenarios" target="_blank" rel="noopener">🔗 SadServers (Escenarios "Saint John", "Saskatoon") ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">htop / btop / glances</span><span class="tool-chip">strace & lsof</span><span class="tool-chip">sysstat (iostat, vmstat, sar)</span><span class="tool-chip">procps-ng (ps, kill)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3792,6 +4052,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" target="_blank" rel="noopener">🔗 Manual oficial systemd.service ↗</a><a class="res-pill" href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" target="_blank" rel="noopener">🔗 Manual journalctl ↗</a><a class="res-pill" href="https://dnf5.readthedocs.io/" target="_blank" rel="noopener">🔗 DNF5 Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">systemd (systemctl, journalctl, systemd-analyze)</span><span class="tool-chip">dnf / apt</span><span class="tool-chip">grubby / GRUB2</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Escribe un servicio <code>mi-api.service</code> que ejecute un pequeño servidor web en Python con un usuario sin privilegios, limítale la RAM a 100 MB con cgroups (<code>MemoryMax=100M</code>), verifica que si lo matas con <code>kill -9</code> systemd lo levanta automáticamente en 3 segundos, y audita sus logs con <code>journalctl</code>.</div>
@@ -3820,6 +4089,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index" target="_blank" rel="noopener">RHEL 9 Configuring and Managing Logical Volumes</a> (Tema central del examen RHCSA).</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index" target="_blank" rel="noopener">🔗 RHEL 9 Configuring and Managing Logical Volumes ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Disco secundario o SSD USB para laboratorio real de particiones/LVM</span><span class="tool-chip">Pendrive Live Linux de rescate (GParted / Fedora Live)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">parted / gdisk / fdisk</span><span class="tool-chip">LVM2 (pvcreate, vgcreate, lvextend)</span><span class="tool-chip">mdadm (RAID software)</span><span class="tool-chip">lsblk / blkid / GParted</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3852,6 +4134,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://restic.readthedocs.io/en/stable/" target="_blank" rel="noopener">🔗 Documentación oficial de Restic ↗</a><a class="res-pill" href="https://borgbackup.readthedocs.io/" target="_blank" rel="noopener">🔗 BorgBackup Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Disco externo USB / NAS local (copia offline de la regla 3-2-1-1-0)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Restic / BorgBackup</span><span class="tool-chip">rsync</span><span class="tool-chip">rclone (sincronización a nube S3/B2)</span><span class="tool-chip">systemd.timer (automatización)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Configura Restic para respaldar configuraciones y una base de datos hacia un repositorio remoto, destruye la VM original por completo y cronometra cuánto tiempo (RTO) te toma levantar una VM limpia y restaurar todos los datos íntegros.</div>
@@ -3880,6 +4175,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/" target="_blank" rel="noopener">Fedora Docs: Getting started with virtualization</a> y <a href="https://cloudinit.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentación oficial de Cloud-Init</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/" target="_blank" rel="noopener">🔗 Fedora Docs: Getting started with virtualization ↗</a><a class="res-pill" href="https://cloudinit.readthedocs.io/en/latest/" target="_blank" rel="noopener">🔗 Documentación oficial de Cloud-Init ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">ThinkPad T14 con virtualización AMD-V / Intel VT-x activa en BIOS</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">KVM / QEMU / libvirt</span><span class="tool-chip">virt-manager & virsh</span><span class="tool-chip">cloud-init & virt-install</span><span class="tool-chip">Cockpit Machines</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3912,6 +4220,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://beej.us/guide/bgnet0/" target="_blank" rel="noopener">🔗 Beej's Guide to Network Concepts (Gratis) ↗</a><a class="res-pill" href="https://subnetipv4.com/" target="_blank" rel="noopener">🔗 SubnetIPv4.com (Práctica de subnetting) ↗</a><a class="res-pill" href="https://roadmap.sh/computer-science" target="_blank" rel="noopener">🔗 Networking Basics en roadmap.sh ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">iproute2 (ip, ss)</span><span class="tool-chip">ipcalc / sipcalc (calculadora CIDR)</span><span class="tool-chip">NetworkManager (nmcli)</span><span class="tool-chip">mtr / traceroute</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Diseña el direccionamiento para una empresa con 3 subredes (Pública <code>/26</code>, Aplicaciones <code>/24</code>, Datos <code>/25</code>) dentro del bloque <code>10.20.0.0/16</code> sin colisiones y crea dos redes virtuales en KVM comunicadas a través de una VM que actúe como router Linux (<code>net.ipv4.ip_forward=1</code>).</div>
@@ -3940,6 +4257,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://danielmiessler.com/p/tcpdump/" target="_blank" rel="noopener">Daniel Miessler's tcpdump Guide</a> y Julia Evans: <a href="https://jvns.ca/blog/2016/03/16/tcpdump-is-amazing/" target="_blank" rel="noopener">tcpdump is amazing</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://danielmiessler.com/p/tcpdump/" target="_blank" rel="noopener">🔗 Daniel Miessler's tcpdump Guide ↗</a><a class="res-pill" href="https://jvns.ca/blog/2016/03/16/tcpdump-is-amazing/" target="_blank" rel="noopener">🔗 tcpdump is amazing ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Wireshark & tshark</span><span class="tool-chip">tcpdump</span><span class="tool-chip">nmap</span><span class="tool-chip">ss / netcat (nc) / curl</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -3972,6 +4298,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://howdns.works/" target="_blank" rel="noopener">🔗 How DNS Works (Cómic interactivo técnico) ↗</a><a class="res-pill" href="https://messwithdns.net/" target="_blank" rel="noopener">🔗 Mess With DNS (Laboratorio interactivo gratuito de Julia Evans) ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">dig / drill / doggo</span><span class="tool-chip">systemd-resolved (resolvectl)</span><span class="tool-chip">Unbound / dnsmasq / BIND9</span><span class="tool-chip">DNSViz (verificación DNSSEC)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Configura <code>dnsmasq</code> en tu VM de gestión para que todas las VMs de tu laboratorio se resuelvan bajo el dominio interno <code>.lab.internal</code> (ej. <code>db.lab.internal</code>, <code>web.lab.internal</code>) y verifica la resolución directa e inversa con <code>dig</code>.</div>
@@ -4000,6 +4335,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://man.openbsd.org/sshd_config" target="_blank" rel="noopener">Manual oficial sshd_config(5)</a>, <a href="https://infosec.mozilla.org/guidelines/openssh" target="_blank" rel="noopener">Mozilla OpenSSH Security Guidelines</a> y niveles 13 al 20 de <a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire: Bandit</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://man.openbsd.org/sshd_config" target="_blank" rel="noopener">🔗 Manual oficial sshd_config(5) ↗</a><a class="res-pill" href="https://infosec.mozilla.org/guidelines/openssh" target="_blank" rel="noopener">🔗 Mozilla OpenSSH Security Guidelines ↗</a><a class="res-pill" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">🔗 OverTheWire: Bandit ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Llave de seguridad FIDO2 opcional (SSH sk-ed25519)</span><span class="tool-chip">Sensores físicos de hardware (ThinkPad T14)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">OpenSSH (ssh, ssh-keygen, ProxyJump)</span><span class="tool-chip">tmux / screen</span><span class="tool-chip">smartmontools & lm-sensors</span><span class="tool-chip">mosh (SSH resiliente)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4032,6 +4380,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.fedoraproject.org/en-US/quick-docs/firewalld/" target="_blank" rel="noopener">🔗 Fedora Docs: Using firewalld ↗</a><a class="res-pill" href="https://wiki.nftables.org/" target="_blank" rel="noopener">🔗 nftables Wiki oficial ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">firewalld (firewall-cmd)</span><span class="tool-chip">nftables (nft)</span><span class="tool-chip">UFW</span><span class="tool-chip">Fail2ban / CrowdSec</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Configura la VM de Base de Datos para que su firewall únicamente acepte conexiones al puerto <code>5432</code> provenientes de la IP exacta de la VM de Aplicación, rechazando cualquier intento desde otras IPs.</div>
@@ -4060,6 +4417,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://nginx.org/en/docs/beginners_guide.html" target="_blank" rel="noopener">Nginx Beginner's Guide</a>, <a href="https://ssl-config.mozilla.org/" target="_blank" rel="noopener">Mozilla SSL Configuration Generator</a> y escenarios web en <a href="https://sadservers.com" target="_blank" rel="noopener">SadServers</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://nginx.org/en/docs/beginners_guide.html" target="_blank" rel="noopener">🔗 Nginx Beginner's Guide ↗</a><a class="res-pill" href="https://ssl-config.mozilla.org/" target="_blank" rel="noopener">🔗 Mozilla SSL Configuration Generator ↗</a><a class="res-pill" href="https://sadservers.com" target="_blank" rel="noopener">🔗 SadServers ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Nginx & HAProxy</span><span class="tool-chip">OpenSSL & Certbot (Let's Encrypt)</span><span class="tool-chip">mkcert (TLS local)</span><span class="tool-chip">curl -v & SSL Labs</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4092,6 +4458,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener">🔗 WireGuard Quickstart Oficial ↗</a><a class="res-pill" href="https://docs.fedoraproject.org/en-US/quick-docs/nfs-overview/" target="_blank" rel="noopener">🔗 Fedora NFS Guide ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Router/ISP con prueba de puertos o VPS/nodo secundario</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">WireGuard (wg, wg-quick)</span><span class="tool-chip">Tailscale / Headscale</span><span class="tool-chip">NFSv4 & Samba (smbclient)</span><span class="tool-chip">qrencode (QR móvil WireGuard)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Levanta un túnel WireGuard entre tu Fedora host y la red privada de tus VMs, y monta una carpeta compartida por NFSv4 restringida a esa subred VPN.</div>
@@ -4120,6 +4499,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://stopdisablingselinux.com/" target="_blank" rel="noopener">Stop Disabling SELinux</a>, <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index" target="_blank" rel="noopener">RHEL 9 Using SELinux</a> y <a href="https://cisofy.com/lynis/" target="_blank" rel="noopener">Lynis Security Auditing</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://stopdisablingselinux.com/" target="_blank" rel="noopener">🔗 Stop Disabling SELinux ↗</a><a class="res-pill" href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index" target="_blank" rel="noopener">🔗 RHEL 9 Using SELinux ↗</a><a class="res-pill" href="https://cisofy.com/lynis/" target="_blank" rel="noopener">🔗 Lynis Security Auditing ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">SELinux tools (semanage, restorecon, audit2allow)</span><span class="tool-chip">Lynis (auditoría hardening)</span><span class="tool-chip">OpenSCAP (CIS Benchmarks)</span><span class="tool-chip">AIDE</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4152,6 +4540,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener">🔗 Microsoft Learn: Introducción a Active Directory ↗</a><a class="res-pill" href="https://www.freeipa.org/page/Quick_Start_Guide" target="_blank" rel="noopener">🔗 FreeIPA Quick Start Guide (Alternativa Open Source en Fedora/RHEL) ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">realmd & SSSD (unión Linux a AD)</span><span class="tool-chip">Kerberos (kinit, klist)</span><span class="tool-chip">ldapsearch / Apache Directory Studio</span><span class="tool-chip">FreeIPA / Samba AD</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Despliega un servidor de identidad con FreeIPA (o Windows Server Eval de 180 días si ya ampliaste RAM) y une una VM Linux cliente con <code>realm join</code> para iniciar sesión con usuarios centralizados.</div>
@@ -4180,6 +4577,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span>Lee los capítulos 1, 2, 3 y 6 de <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">Pro Git Book (Español, Gratis)</a>.</span></li><li><span class="step-num">Paso 2</span> <span>Practica visualmente todos los niveles de <a href="https://learngitbranching.js.org/?locale=es_ES" target="_blank" rel="noopener">Learn Git Branching</a> y el laboratorio interactivo en <a href="https://killercoda.com/git-playground" target="_blank" rel="noopener">Killercoda Git Playground</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">🔗 Pro Git Book (Español, Gratis) ↗</a><a class="res-pill" href="https://learngitbranching.js.org/?locale=es_ES" target="_blank" rel="noopener">🔗 Learn Git Branching ↗</a><a class="res-pill" href="https://killercoda.com/git-playground" target="_blank" rel="noopener">🔗 Killercoda Git Playground ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Git & GitHub CLI (gh)</span><span class="tool-chip">VS Code / Neovim</span><span class="tool-chip">lazygit / delta (diffs legibles)</span><span class="tool-chip">Markdown & Mermaid</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4212,6 +4618,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://mywiki.wooledge.org/BashGuide" target="_blank" rel="noopener">🔗 Greg's Wiki BashGuide (El mejor recurso técnico de Bash) ↗</a><a class="res-pill" href="https://google.github.io/styleguide/shellguide.html" target="_blank" rel="noopener">🔗 Google Shell Style Guide ↗</a><a class="res-pill" href="https://www.shellcheck.net/" target="_blank" rel="noopener">🔗 ShellCheck ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">GNU Bash</span><span class="tool-chip">ShellCheck (linter obligatorio)</span><span class="tool-chip">shfmt (formateador)</span><span class="tool-chip">bats-core (tests para Bash)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Escribe <code>backup-rotator.sh</code> y <code>node-healthcheck.sh</code> que pasen <code>shellcheck</code> con <b>0 advertencias</b>, creen logs con timestamp ISO-8601, mantengan solo los últimos 7 backups borrando los más antiguos y se ejecuten mediante un <code>systemd.timer</code> diario.</div>
@@ -4240,6 +4655,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.ansible.com/ansible/latest/getting_started/index.html" target="_blank" rel="noopener">Ansible Getting Started Oficial</a>, el libro/serie de <a href="https://www.youtube.com/playlist?list=PL2_OBreMn7FqZkvMYt6ATmgC0KAGGJNAN" target="_blank" rel="noopener">Jeff Geerling: Ansible 101 (YouTube, gratis)</a> y laboratorios en <a href="https://kodekloud.com/pages/free-labs" target="_blank" rel="noopener">KodeKloud Free Ansible Labs</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.ansible.com/ansible/latest/getting_started/index.html" target="_blank" rel="noopener">🔗 Ansible Getting Started Oficial ↗</a><a class="res-pill" href="https://www.youtube.com/playlist?list=PL2_OBreMn7FqZkvMYt6ATmgC0KAGGJNAN" target="_blank" rel="noopener">🔗 Jeff Geerling: Ansible 101 (YouTube, gratis) ↗</a><a class="res-pill" href="https://kodekloud.com/pages/free-labs" target="_blank" rel="noopener">🔗 KodeKloud Free Ansible Labs ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Ansible Core</span><span class="tool-chip">Vagrant / KVM (flota de VMs de prueba)</span><span class="tool-chip">OpenSSH</span><span class="tool-chip">YAML Lint</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4272,6 +4696,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html" target="_blank" rel="noopener">🔗 Ansible Roles Guide ↗</a><a class="res-pill" href="https://docs.ansible.com/ansible/latest/vault_guide/index.html" target="_blank" rel="noopener">🔗 Ansible Vault Guide ↗</a><a class="res-pill" href="https://ansible.readthedocs.io/projects/lint/" target="_blank" rel="noopener">🔗 Ansible-Lint Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Ansible Vault & Galaxy</span><span class="tool-chip">ansible-lint & Molecule (testing)</span><span class="tool-chip">Jinja2</span><span class="tool-chip">AWX / Semaphore UI</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Refactoriza toda la configuración de tu proyecto de Fase 2 (3 VMs) en Roles de Ansible con secretos cifrados en Ansible Vault, de modo que con un solo comando <code>ansible-playbook site.yml</code> reconstruyas toda la infraestructura desde VMs recién creadas.</div>
@@ -4300,6 +4733,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">Tutorial Oficial de Python (Español)</a>, <a href="https://automatetheboringstuff.com/" target="_blank" rel="noopener">Automate the Boring Stuff with Python (Gratis online)</a> y <a href="https://realpython.com/" target="_blank" rel="noopener">Real Python Tutorials</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">🔗 Tutorial Oficial de Python (Español) ↗</a><a class="res-pill" href="https://automatetheboringstuff.com/" target="_blank" rel="noopener">🔗 Automate the Boring Stuff with Python (Gratis online) ↗</a><a class="res-pill" href="https://realpython.com/" target="_blank" rel="noopener">🔗 Real Python Tutorials ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Python 3 & uv (gestor ultrarrápido)</span><span class="tool-chip">Ruff (linter/formatter)</span><span class="tool-chip">IPython</span><span class="tool-chip">VS Code + Pylance</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4332,6 +4774,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://typer.tiangolo.com/" target="_blank" rel="noopener">🔗 Typer Docs (CLIs modernas en Python) ↗</a><a class="res-pill" href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener">🔗 Pytest Getting Started ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Typer / Click / argparse</span><span class="tool-chip">httpx / requests & Boto3</span><span class="tool-chip">pytest & pre-commit</span><span class="tool-chip">Postman / Bruno / HTTPie</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Crea una CLI llamada <code>opsctl</code> que tenga subcomandos (<code>opsctl check-dns</code>, <code>opsctl check-ssl</code>, <code>opsctl github-repos</code>) con al menos 5 pruebas automatizadas en <code>pytest</code>.</div>
@@ -4360,6 +4811,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://go.dev/tour/welcome/1" target="_blank" rel="noopener">A Tour of Go (Interactivo oficial en navegador)</a> y <a href="https://gobyexample.com/" target="_blank" rel="noopener">Go by Example</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://go.dev/tour/welcome/1" target="_blank" rel="noopener">🔗 A Tour of Go (Interactivo oficial en navegador) ↗</a><a class="res-pill" href="https://gobyexample.com/" target="_blank" rel="noopener">🔗 Go by Example ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Go toolchain (go mod, go build, go test)</span><span class="tool-chip">golangci-lint</span><span class="tool-chip">Cobra (CLIs en Go)</span><span class="tool-chip">Delve (debugger)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4392,6 +4852,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.podman.io/en/latest/Tutorials.html" target="_blank" rel="noopener">🔗 Podman Oficial Tutorials ↗</a><a class="res-pill" href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">🔗 Docker Get Started Docs ↗</a><a class="res-pill" href="https://btholt.github.io/complete-intro-to-containers/" target="_blank" rel="noopener">🔗 Complete Intro to Containers (Brian Holt, gratis) ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Podman (rootless) & Docker Engine</span><span class="tool-chip">skopeo & buildah</span><span class="tool-chip">dive (inspeccionar capas)</span><span class="tool-chip">systemd-cgls / lsns</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Crea un contenedor "a mano" usando solo el comando <code>unshare</code> de Linux para comprobar cómo funciona el aislamiento de PIDs en el kernel, y luego ejecuta y depura contenedores con Podman en modo rootless verificando qué UID real tienen sus procesos en el host con <code>podman top</code>.</div>
@@ -4420,6 +4889,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">Docker Build Best Practices</a> y <a href="https://github.com/hadolint/hadolint" target="_blank" rel="noopener">Hadolint Dockerfile Linter</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">🔗 Docker Build Best Practices ↗</a><a class="res-pill" href="https://github.com/hadolint/hadolint" target="_blank" rel="noopener">🔗 Hadolint Dockerfile Linter ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Hadolint (linter Dockerfile)</span><span class="tool-chip">Docker Buildx / Podman Build</span><span class="tool-chip">Distroless / Chainguard / Alpine</span><span class="tool-chip">dive</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4452,6 +4930,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html" target="_blank" rel="noopener">🔗 Manual oficial de Podman Quadlet (podman-systemd.unit) ↗</a><a class="res-pill" href="https://docs.docker.com/compose/" target="_blank" rel="noopener">🔗 Docker Compose Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Podman Compose & Docker Compose</span><span class="tool-chip">Podman Quadlet + systemd</span><span class="tool-chip">Lazydocker (TUI de contenedores)</span><span class="tool-chip">Podman Desktop</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Despliega una arquitectura de 3 contenedores (Nginx + App + PostgreSQL) en una red interna aislada usando tanto <code>compose.yaml</code> como unidades nativas de <b>Podman Quadlet</b> gestionadas con <code>systemctl --user</code>.</div>
@@ -4480,6 +4967,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.github.com/es/actions/learn-github-actions" target="_blank" rel="noopener">Documentación oficial de GitHub Actions (Español)</a> y <a href="https://docs.gitlab.com/ee/ci/quick_start/" target="_blank" rel="noopener">GitLab CI/CD Quick Start</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.github.com/es/actions/learn-github-actions" target="_blank" rel="noopener">🔗 Documentación oficial de GitHub Actions (Español) ↗</a><a class="res-pill" href="https://docs.gitlab.com/ee/ci/quick_start/" target="_blank" rel="noopener">🔗 GitLab CI/CD Quick Start ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">GitHub Actions & GitLab CI</span><span class="tool-chip">act (correr GitHub Actions en local)</span><span class="tool-chip">actionlint</span><span class="tool-chip">GitHub Container Registry (GHCR)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4512,6 +5008,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://trivy.dev/latest/getting-started/" target="_blank" rel="noopener">🔗 Trivy Official Docs ↗</a><a class="res-pill" href="https://docs.sigstore.dev/cosign/signing/overview/" target="_blank" rel="noopener">🔗 Sigstore Cosign Docs ↗</a><a class="res-pill" href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener">🔗 OWASP DevSecOps Guideline ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Trivy (CVEs e imágenes)</span><span class="tool-chip">Gitleaks / TruffleHog (secretos)</span><span class="tool-chip">Syft (SBOM) & Cosign (firma)</span><span class="tool-chip">Semgrep / SonarQube</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Añade una etapa de seguridad a tu pipeline de GitHub Actions que bloquee el merge si <code>gitleaks</code> detecta un secreto o si <code>trivy</code> encuentra vulnerabilidades <code>CRITICAL</code> con parche disponible en tu imagen.</div>
@@ -4540,6 +5045,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder (Cursos gratuitos Cloud Practitioner / Architect)</a>, <a href="https://learn.cantrill.io/" target="_blank" rel="noopener">Guías de arquitectura de Adrian Cantrill</a> y <a href="https://flaws.cloud/" target="_blank" rel="noopener">flaws.cloud (Juego gratuito de seguridad en AWS)</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://skillbuilder.aws/" target="_blank" rel="noopener">🔗 AWS Skill Builder (Cursos gratuitos Cloud Practitioner / Architect) ↗</a><a class="res-pill" href="https://learn.cantrill.io/" target="_blank" rel="noopener">🔗 Guías de arquitectura de Adrian Cantrill ↗</a><a class="res-pill" href="https://flaws.cloud/" target="_blank" rel="noopener">🔗 flaws.cloud (Juego gratuito de seguridad en AWS) ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Dispositivo MFA / YubiKey para cuenta Root de AWS/GCP</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">AWS CLI v2 (aws sso) / gcloud CLI</span><span class="tool-chip">IAM Access Analyzer</span><span class="tool-chip">AWS Budgets & CloudTrail</span><span class="tool-chip">Prowler (auditoría cloud)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4572,6 +5090,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" target="_blank" rel="noopener">🔗 Documentación oficial de Amazon VPC ↗</a><a class="res-pill" href="https://cloud.google.com/vpc/docs/overview" target="_blank" rel="noopener">🔗 Google Cloud VPC Overview ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">AWS VPC Reachability Analyzer</span><span class="tool-chip">draw.io / Excalidraw (diagramas de red)</span><span class="tool-chip">ipcalc</span><span class="tool-chip">AWS/GCP Console & CLI</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Diseña y despliega una VPC con 2 subredes públicas y 2 subredes privadas en distintas Zonas de Disponibilidad, verificando que los servidores privados no sean alcanzables desde internet salvo a través de un Load Balancer o SSM Session Manager.</div>
@@ -4600,6 +5127,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://cloudresumechallenge.dev/" target="_blank" rel="noopener">The Cloud Resume Challenge (Guía oficial)</a> y <a href="https://workshops.aws/" target="_blank" rel="noopener">AWS Workshops Oficiales (Gratis)</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://cloudresumechallenge.dev/" target="_blank" rel="noopener">🔗 The Cloud Resume Challenge (Guía oficial) ↗</a><a class="res-pill" href="https://workshops.aws/" target="_blank" rel="noopener">🔗 AWS Workshops Oficiales (Gratis) ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">AWS EC2 / S3 / RDS / Lambda</span><span class="tool-chip">AWS Systems Manager (SSM Session Manager)</span><span class="tool-chip">s3cmd / rclone</span><span class="tool-chip">CloudFront / Cloudflare</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4632,6 +5168,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener">🔗 HashiCorp Terraform Tutorials Oficiales ↗</a><a class="res-pill" href="https://opentofu.org/docs/" target="_blank" rel="noopener">🔗 OpenTofu Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">OpenTofu / Terraform</span><span class="tool-chip">tflint & terraform-docs</span><span class="tool-chip">Checkov / Trivy config (seguridad IaC)</span><span class="tool-chip">VS Code HashiCorp HCL</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Migra toda tu infraestructura del Cloud Resume Challenge a código Terraform con backend remoto en S3, de forma que puedas destruirla con <code>terraform destroy</code> y recrearla idéntica en 2 minutos con <code>terraform apply</code>.</div>
@@ -4660,6 +5205,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://www.terraform-best-practices.com/" target="_blank" rel="noopener">Terraform Best Practices (Libro web gratuito de Anton Babenko)</a> y <a href="https://terragrunt.gruntwork.io/docs/getting-started/quick-start/" target="_blank" rel="noopener">Terragrunt Quick Start</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.terraform-best-practices.com/" target="_blank" rel="noopener">🔗 Terraform Best Practices (Libro web gratuito de Anton Babenko) ↗</a><a class="res-pill" href="https://terragrunt.gruntwork.io/docs/getting-started/quick-start/" target="_blank" rel="noopener">🔗 Terragrunt Quick Start ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Terragrunt</span><span class="tool-chip">Terraform Workspaces / Remote State (S3/DynamoDB)</span><span class="tool-chip">Atlantis / Spacelift (IaC en PRs)</span><span class="tool-chip">OpenTofu test</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4692,6 +5246,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://developer.hashicorp.com/packer/tutorials" target="_blank" rel="noopener">🔗 HashiCorp Packer Tutorials ↗</a><a class="res-pill" href="https://docs.localstack.cloud/getting-started/" target="_blank" rel="noopener">🔗 LocalStack Getting Started ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">HashiCorp Packer</span><span class="tool-chip">LocalStack (simulador AWS local)</span><span class="tool-chip">Docker/Podman</span><span class="tool-chip">Ansible provisioner</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Escribe una plantilla <code>.pkr.hcl</code> de Packer que ejecute tu rol de hardening de Ansible para generar una imagen base endurecida, y prueba un módulo de Terraform contra LocalStack corriendo en tu Fedora.</div>
@@ -4720,6 +5283,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://www.finops.org/introduction/what-is-finops/" target="_blank" rel="noopener">FinOps Foundation Framework</a> y <a href="https://www.infracost.io/docs/" target="_blank" rel="noopener">Infracost Documentation</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://www.finops.org/introduction/what-is-finops/" target="_blank" rel="noopener">🔗 FinOps Foundation Framework ↗</a><a class="res-pill" href="https://www.infracost.io/docs/" target="_blank" rel="noopener">🔗 Infracost Documentation ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Infracost CLI & GitHub Action</span><span class="tool-chip">AWS Cost Explorer & Budgets</span><span class="tool-chip">Kubecost / OpenCost</span><span class="tool-chip">Vantage / Vantage Pricing</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4752,6 +5324,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://kubernetes.io/es/docs/concepts/overview/components/" target="_blank" rel="noopener">🔗 Documentación Oficial de Kubernetes: Componentes ↗</a><a class="res-pill" href="https://github.com/kelseyhightower/kubernetes-the-hard-way" target="_blank" rel="noopener">🔗 Kubernetes The Hard Way (Kelsey Hightower) ↗</a><a class="res-pill" href="https://killercoda.com/killer-shell-cka" target="_blank" rel="noopener">🔗 Killercoda CKA Playground ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">kubectl & kubectx / kubens</span><span class="tool-chip">kind / k3s / minikube</span><span class="tool-chip">k9s (interfaz TUI indispensable)</span><span class="tool-chip">Killercoda (sandbox K8s)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Levanta un clúster con <code>k3s</code> o <code>kubeadm</code>, despliega cargas de trabajo, realiza un snapshot de <code>etcd</code>, borra todos los deployments a propósito y restaura el clúster a su estado exacto anterior desde el backup.</div>
@@ -4780,6 +5361,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://kubernetes.io/docs/concepts/workloads/" target="_blank" rel="noopener">Kubernetes Workloads Docs</a> y <a href="https://learnk8s.io/production-best-practices" target="_blank" rel="noopener">LearnK8s Production Best Practices Checklist</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://kubernetes.io/docs/concepts/workloads/" target="_blank" rel="noopener">🔗 Kubernetes Workloads Docs ↗</a><a class="res-pill" href="https://learnk8s.io/production-best-practices" target="_blank" rel="noopener">🔗 LearnK8s Production Best Practices Checklist ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">kubectl describe / logs / debug</span><span class="tool-chip">k9s</span><span class="tool-chip">Lens / Headlamp</span><span class="tool-chip">metrics-server</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4812,6 +5402,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://gateway-api.sigs.k8s.io/" target="_blank" rel="noopener">🔗 Kubernetes Gateway API Official Docs ↗</a><a class="res-pill" href="https://isovalent.com/labs/" target="_blank" rel="noopener">🔗 Isovalent Cilium &amp; eBPF Interactive Labs (Gratis en navegador) ↗</a><a class="res-pill" href="https://cert-manager.io/docs/" target="_blank" rel="noopener">🔗 cert-manager Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Cilium CLI & Hubble UI (observabilidad eBPF)</span><span class="tool-chip">Gateway API & Envoy Gateway</span><span class="tool-chip">cert-manager</span><span class="tool-chip">netshoot (pod de diagnóstico)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Configura el tráfico de entrada con <b>Gateway API</b> (<code>HTTPRoute</code>), TLS automático con <code>cert-manager</code> y una <code>NetworkPolicy</code> que aplique aislamiento Zero-Trust (que el frontend pueda hablar con el backend, el backend con la DB, pero el frontend jamás pueda conectarse directo a la DB).</div>
@@ -4840,6 +5439,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://kubernetes.io/docs/concepts/storage/" target="_blank" rel="noopener">Kubernetes Storage Docs</a> y <a href="https://cloudnative-pg.io/documentation/current/" target="_blank" rel="noopener">CloudNativePG Documentation</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://kubernetes.io/docs/concepts/storage/" target="_blank" rel="noopener">🔗 Kubernetes Storage Docs ↗</a><a class="res-pill" href="https://cloudnative-pg.io/documentation/current/" target="_blank" rel="noopener">🔗 CloudNativePG Documentation ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">CloudNativePG (PostgreSQL en K8s)</span><span class="tool-chip">Longhorn / OpenEBS / Rook-Ceph</span><span class="tool-chip">Velero (backups de K8s)</span><span class="tool-chip">kubectl-cnpg</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4872,6 +5480,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://helm.sh/es/docs/" target="_blank" rel="noopener">🔗 Documentación oficial de Helm (Español) ↗</a><a class="res-pill" href="https://kubectl.docs.kubernetes.io/guides/introduction/kustomize/" target="_blank" rel="noopener">🔗 Kustomize Official Guide ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Helm 3 & helm-diff</span><span class="tool-chip">Kustomize</span><span class="tool-chip">Artifact Hub</span><span class="tool-chip">kubeconform (validación de manifiestos)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Empaqueta tu aplicación de 3 capas en un Helm Chart propio con <code>helm lint</code> limpio y despliega variantes <code>dev</code> y <code>prod</code> usando overlays de Kustomize.</div>
@@ -4900,6 +5517,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://kyverno.io/docs/" target="_blank" rel="noopener">Kyverno Docs</a>, <a href="https://external-secrets.io/latest/" target="_blank" rel="noopener">External Secrets Operator</a>, <a href="https://falco.org/docs/" target="_blank" rel="noopener">Falco Docs</a> y <a href="https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Kubernetes Security Cheat Sheet</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://kyverno.io/docs/" target="_blank" rel="noopener">🔗 Kyverno Docs ↗</a><a class="res-pill" href="https://external-secrets.io/latest/" target="_blank" rel="noopener">🔗 External Secrets Operator ↗</a><a class="res-pill" href="https://falco.org/docs/" target="_blank" rel="noopener">🔗 Falco Docs ↗</a><a class="res-pill" href="https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html" target="_blank" rel="noopener">🔗 OWASP Kubernetes Security Cheat Sheet ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Kyverno (Policy as Code)</span><span class="tool-chip">Falco (seguridad runtime eBPF)</span><span class="tool-chip">External Secrets Operator & SOPS</span><span class="tool-chip">Kubescape / Trivy Operator</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4932,6 +5558,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://learnk8s.io/troubleshooting-deployments" target="_blank" rel="noopener">🔗 LearnK8s Visual Guide on Troubleshooting Kubernetes (Mapa mental gratuito increíble) ↗</a><a class="res-pill" href="https://keda.sh/docs/" target="_blank" rel="noopener">🔗 KEDA Docs ↗</a><a class="res-pill" href="https://killercoda.com/killer-shell-cka" target="_blank" rel="noopener">🔗 Killercoda CKA ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">KEDA & Karpenter</span><span class="tool-chip">kubectl top & Goldilocks (right-sizing)</span><span class="tool-chip">Stern (logs multi-pod)</span><span class="tool-chip">k9s & popeye (auditor de clúster)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Completa 10 escenarios seguidos de reparación de clústeres en Killercoda CKA sin mirar las soluciones y documenta tu árbol de decisión de diagnóstico en tu repositorio.</div>
@@ -4960,6 +5595,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://prometheus.io/docs/prometheus/latest/getting_started/" target="_blank" rel="noopener">Prometheus Getting Started</a>, <a href="https://promlabs.com/promql-cheat-sheet/" target="_blank" rel="noopener">PromLabs PromQL Cheat Sheet</a> y laboratorios en <a href="https://killercoda.com" target="_blank" rel="noopener">Killercoda</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://prometheus.io/docs/prometheus/latest/getting_started/" target="_blank" rel="noopener">🔗 Prometheus Getting Started ↗</a><a class="res-pill" href="https://promlabs.com/promql-cheat-sheet/" target="_blank" rel="noopener">🔗 PromLabs PromQL Cheat Sheet ↗</a><a class="res-pill" href="https://killercoda.com" target="_blank" rel="noopener">🔗 Killercoda ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Prometheus & Alertmanager</span><span class="tool-chip">node_exporter & cAdvisor</span><span class="tool-chip">Grafana</span><span class="tool-chip">promtool (validación de reglas)</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -4992,6 +5636,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://grafana.com/tutorials/" target="_blank" rel="noopener">🔗 Grafana Labs Official Tutorials ↗</a><a class="res-pill" href="https://opentelemetry.io/docs/getting-started/ops/" target="_blank" rel="noopener">🔗 OpenTelemetry Docs for Operations ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Grafana Loki (LogQL)</span><span class="tool-chip">Grafana Tempo & Jaeger</span><span class="tool-chip">Grafana Alloy / OpenTelemetry Collector</span><span class="tool-chip">Grafana Dashboards as Code</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Despliega el stack LGTM completo en contenedores, conecta tu aplicación para que envíe métricas, logs y trazas, y exporta tu dashboard de Grafana en JSON para que se cargue automáticamente al iniciar el contenedor (Observability-as-Code).</div>
@@ -5020,6 +5673,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://sre.google/books/" target="_blank" rel="noopener">Google SRE Books (3 libros completos 100% gratuitos online)</a> y <a href="https://github.com/slok/sloth" target="_blank" rel="noopener">Sloth (Generador de SLOs para Prometheus)</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://sre.google/books/" target="_blank" rel="noopener">🔗 Google SRE Books (3 libros completos 100% gratuitos online) ↗</a><a class="res-pill" href="https://github.com/slok/sloth" target="_blank" rel="noopener">🔗 Sloth (Generador de SLOs para Prometheus) ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Sloth / Pyrra (SLOs como código)</span><span class="tool-chip">PagerDuty / Opsgenie / Alertmanager</span><span class="tool-chip">Runbook templates en Git</span><span class="tool-chip">Blameless Post-Mortem templates</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -5052,6 +5714,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener">🔗 Grafana k6 Documentation ↗</a><a class="res-pill" href="https://chaos-mesh.org/docs/" target="_blank" rel="noopener">🔗 Chaos Mesh Docs ↗</a><a class="res-pill" href="https://principlesofchaos.org/" target="_blank" rel="noopener">🔗 Principles of Chaos Engineering ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Grafana k6 (pruebas de carga)</span><span class="tool-chip">Chaos Mesh / LitmusChaos</span><span class="tool-chip">Toxiproxy (inyección de latencia)</span><span class="tool-chip">Vegeta / hey</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Ejecuta una prueba de carga sostenida con <code>k6</code> mientras inyectas un fallo de red y caída de Pods con Chaos Mesh, demostrando en Grafana que tu plataforma absorbe el impacto sin caerse.</div>
@@ -5080,6 +5751,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://argo-cd.readthedocs.io/en/stable/getting_started/" target="_blank" rel="noopener">ArgoCD Official Getting Started</a>, <a href="https://opengitops.dev/" target="_blank" rel="noopener">OpenGitOps Principles (CNCF)</a> y el curso gratuito de certificación GitOps en <a href="https://learning.codefresh.io/" target="_blank" rel="noopener">Codefresh GitOps Learn</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://argo-cd.readthedocs.io/en/stable/getting_started/" target="_blank" rel="noopener">🔗 ArgoCD Official Getting Started ↗</a><a class="res-pill" href="https://opengitops.dev/" target="_blank" rel="noopener">🔗 OpenGitOps Principles (CNCF) ↗</a><a class="res-pill" href="https://learning.codefresh.io/" target="_blank" rel="noopener">🔗 Codefresh GitOps Learn ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">ArgoCD CLI & Web UI</span><span class="tool-chip">Flux CD</span><span class="tool-chip">ArgoCD Autopilot</span><span class="tool-chip">GitHub / GitLab Webhooks</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -5112,6 +5792,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://argoproj.github.io/argo-rollouts/" target="_blank" rel="noopener">🔗 Argo Rollouts Official Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Argo Rollouts & kubectl-argo-rollouts</span><span class="tool-chip">Flagger</span><span class="tool-chip">Prometheus / AnalysisTemplate</span><span class="tool-chip">Envoy / Istio / Gateway API</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Despliega una versión v2 con un bug intencional que devuelva errores HTTP 500 en el 20% de las peticiones y demuestra cómo Argo Rollouts + Prometheus detectan la anomalía durante el Canary al 10% y hacen rollback automático.</div>
@@ -5140,6 +5829,15 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://docs.crossplane.io/latest/getting-started/" target="_blank" rel="noopener">Crossplane Official Docs</a> y el canal de ingeniería de plataformas <a href="https://www.youtube.com/@DevOpsToolkit" target="_blank" rel="noopener">DevOps Toolkit (Viktor Farcic en YouTube)</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://docs.crossplane.io/latest/getting-started/" target="_blank" rel="noopener">🔗 Crossplane Official Docs ↗</a><a class="res-pill" href="https://www.youtube.com/@DevOpsToolkit" target="_blank" rel="noopener">🔗 DevOps Toolkit (Viktor Farcic en YouTube) ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Crossplane & Upbound CLI</span><span class="tool-chip">Kubebuilder / Operator SDK</span><span class="tool-chip">kubectl explain (CRDs)</span><span class="tool-chip">Go</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
@@ -5172,6 +5870,15 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://backstage.io/docs/getting-started/" target="_blank" rel="noopener">🔗 Backstage.io Official Docs ↗</a><a class="res-pill" href="https://platformengineering.org/" target="_blank" rel="noopener">🔗 PlatformEngineering.org Community ↗</a><a class="res-pill" href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" target="_blank" rel="noopener">🔗 CNCF Platforms Whitepaper ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols single">
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Backstage (Spotify IDP)</span><span class="tool-chip">Score (score.dev)</span><span class="tool-chip">GitHub Templates & Cookiecutter</span><span class="tool-chip">TechDocs (MkDocs)</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Crea un <i>Software Template</i> que genere automáticamente un repositorio de microservicio estandarizado (Golden Path) y lo registre en ArgoCD.</div>
@@ -5202,6 +5909,19 @@ body.modal-open { overflow: hidden; }
           <div class="res-pills"><a class="res-pill" href="https://docs.vllm.ai/" target="_blank" rel="noopener">🔗 vLLM Documentation ↗</a><a class="res-pill" href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">🔗 pgvector Docs ↗</a><a class="res-pill" href="https://docs.litellm.ai/" target="_blank" rel="noopener">🔗 LiteLLM AI Gateway Docs ↗</a></div>
         </div>
       </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">GPU dedicada NVIDIA/AMD (opcional para inferencia local avanzada)</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Ollama & vLLM</span><span class="tool-chip">NVIDIA GPU Operator & DCGM Exporter</span><span class="tool-chip">Qdrant / pgvector</span><span class="tool-chip">Open WebUI & Langfuse</span></div>
+          </div>
+        </div>
+      </div>
       <div class="r">
         <div class="r-title">🎯 Reto Práctico de Laboratorio (Entregable Verificable)</div>
         <div class="r-body">Despliega un servicio de inferencia ligera (con un modelo pequeño en CPU o API a través de LiteLLM) junto a PostgreSQL con <code>pgvector</code> en tu plataforma, monitoreando latencia de generación de tokens y consumo de recursos en Grafana.</div>
@@ -5230,6 +5950,19 @@ body.modal-open { overflow: hidden; }
           <div class="t-box-title">🧭 Guía de Estudio e Investigación Paso a Paso</div>
           <ol class="step-list"><li><span class="step-num">Paso 1</span> <span><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">The System Design Primer (GitHub, gratis y en español/inglés)</a> y <a href="https://github.com/bregman-arie/devops-exercises" target="_blank" rel="noopener">DevOps &amp; SRE Exercises (Más de 2600 preguntas reales de entrevista con respuestas)</a>.</span></li></ol>
           <div class="res-pills"><a class="res-pill" href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">🔗 The System Design Primer (GitHub, gratis y en español/inglés) ↗</a><a class="res-pill" href="https://github.com/bregman-arie/devops-exercises" target="_blank" rel="noopener">🔗 DevOps &amp; SRE Exercises (Más de 2600 preguntas reales de entrevista con respuestas) ↗</a></div>
+        </div>
+      </div>
+      <div class="tools-box">
+        <div class="tools-box-head">🧰 Herramientas Recomendadas</div>
+        <div class="tools-cols">
+          <div class="tools-col tools-col-phys">
+            <div class="tools-col-title">🔧 Físicas</div>
+            <div class="tools-chips"><span class="tool-chip">Pizarra física o cuaderno cuadriculado para diagramar arquitecturas</span></div>
+          </div>
+          <div class="tools-col tools-col-dig">
+            <div class="tools-col-title">💻 Digitales</div>
+            <div class="tools-chips"><span class="tool-chip">Excalidraw / draw.io / Mermaid</span><span class="tool-chip">Redis / Kafka / PostgreSQL</span><span class="tool-chip">ByteByteGo & System Design Primer</span><span class="tool-chip">GitHub Portfolio</span></div>
+          </div>
         </div>
       </div>
       <div class="r">
